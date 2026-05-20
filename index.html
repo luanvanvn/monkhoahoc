@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trò Chơi Học Tập: Mật Mã Bí Mật - Năng Lượng</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+        }
+        .sparkle-effect {
+            animation: pulse-glow 2s infinite alternate;
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 5px rgba(234, 179, 8, 0.4); }
+            100% { box-shadow: 0 0 20px rgba(234, 179, 8, 0.9); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-emerald-50 via-teal-50 to-amber-50 min-h-screen text-slate-800 flex flex-col justify-between">
+
+    <!-- Header Section -->
+    <header class="bg-white/80 backdrop-blur border-b border-teal-100 py-4 px-6 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-amber-100 rounded-xl text-amber-600">
+                    <i data-lucide="zap" class="w-8 h-8 animate-bounce"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-teal-800 tracking-wide">MẬT MÃ BÍ MẬT</h1>
+                    <p class="text-xs text-teal-600 font-medium">Chủ đề: Nguồn năng lượng quanh ta</p>
+                </div>
+            </div>
+            
+            <!-- Dynamic Graphics Header Icons -->
+            <div class="flex items-center gap-6">
+                <!-- Solar icon with custom pulse anim -->
+                <div class="relative group cursor-pointer" title="Năng lượng mặt trời">
+                    <svg class="w-10 h-10 text-amber-500 animate-[spin_20s_linear_infinite]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4" stroke-width="2"/>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <!-- Wind Turbine icon with spin -->
+                <div class="relative group cursor-pointer" title="Năng lượng gió">
+                    <svg class="w-10 h-10 text-emerald-600 animate-[spin_6s_linear_infinite]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 12L12 22M12 12l5.5-3M12 12l-5.5-3M12 12l3 5.5M12 12l-3 5.5" />
+                        <circle cx="12" cy="12" r="1" fill="currentColor" />
+                    </svg>
+                </div>
+                <!-- Water wave icon with float -->
+                <div class="relative group cursor-pointer animate-[bounce_3s_ease-in-out_infinite]" title="Năng lượng nước chảy">
+                    <svg class="w-10 h-10 text-sky-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M3 16h18M3 8h18" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-5xl w-full mx-auto p-4 sm:p-6 flex-grow flex flex-col items-center justify-center">
+        
+        <!-- Start Screen -->
+        <section id="start-screen" class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-teal-100 max-w-xl w-full text-center space-y-6">
+            <div class="inline-flex p-4 bg-emerald-100 text-emerald-600 rounded-full">
+                <i data-lucide="key-round" class="w-16 h-16"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-teal-900">Chào Mừng Bạn!</h2>
+            <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                Hãy cùng khám phá nguồn năng lượng kỳ diệu của Trái Đất thông qua trò chơi **Mật mã bí mật**. Trải qua 2 vòng thử thách cực kỳ hấp dẫn để giải mã từ khóa đặc biệt!
+            </p>
+            <div class="space-y-3 text-left bg-slate-50 p-4 rounded-2xl text-xs sm:text-sm text-slate-700">
+                <div class="flex gap-2"><strong class="text-teal-600">Vòng 1:</strong> Trả lời đúng 9 câu hỏi trắc nghiệm ngẫu nhiên để lật mở các chữ cái bí mật.</div>
+                <div class="flex gap-2"><strong class="text-teal-600">Vòng 2:</strong> Ghép các chữ cái đã giải mã thành cụm từ khóa có nghĩa chính xác.</div>
+            </div>
+            <button onclick="startGame()" class="w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold rounded-2xl shadow-lg shadow-teal-200 transition-all transform hover:-translate-y-1">
+                BẮT ĐẦU CHƠI NGAY
+            </button>
+        </section>
+
+        <!-- Gameplay Screen -->
+        <section id="game-screen" class="hidden w-full space-y-6">
+            
+            <!-- Word progress tracker -->
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-md border border-teal-50">
+                <h3 class="text-center text-xs uppercase tracking-wider text-slate-400 font-bold mb-4">Mật mã bí mật cần giải mã</h3>
+                <div class="flex justify-center gap-1.5 sm:gap-3 flex-wrap">
+                    <!-- 9 letters wrapper for "NĂNG LƯỢNG" split visually -->
+                    <div id="keyword-container" class="flex gap-2 sm:gap-4 items-center justify-center flex-wrap">
+                        <!-- Filled dynamically by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Info & Progress Side Block -->
+                <div class="bg-white rounded-2xl p-5 shadow-md border border-teal-50 space-y-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Tiến trình vòng 1</span>
+                            <span id="question-counter" class="text-xs bg-teal-100 text-teal-800 font-bold px-2.5 py-1 rounded-full">Câu 1/9</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                            <div id="progress-bar" class="bg-emerald-500 h-full transition-all duration-300 w-[0%]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Energy fact card helper -->
+                    <div class="bg-amber-50/50 rounded-xl p-4 border border-amber-100 text-amber-800 space-y-2">
+                        <div class="flex items-center gap-2 font-bold text-sm">
+                            <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i>
+                            <span>Bí quyết cho bạn</span>
+                        </div>
+                        <p class="text-xs leading-relaxed text-amber-700">
+                            Hãy đọc kỹ câu hỏi và các phương án trước khi chọn. Mỗi câu trả lời đúng sẽ mở khóa một chữ cái ở vị trí tương ứng trong từ khóa bí mật.
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <button onclick="restartGame()" class="text-xs text-rose-500 font-bold hover:underline flex items-center gap-1">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Chơi lại từ đầu
+                        </button>
+                        <div class="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+                            <i data-lucide="music" class="w-3.5 h-3.5 text-emerald-500"></i> Âm thanh sẵn sàng
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Question Main Block -->
+                <div class="md:col-span-2 bg-white rounded-2xl p-6 shadow-md border border-teal-50 flex flex-col justify-between min-h-[350px]">
+                    <div id="quiz-area">
+                        <!-- Content rendered dynamically by JS -->
+                    </div>
+
+                    <!-- Actions / Next Question Area -->
+                    <div id="action-area" class="mt-6 flex justify-end">
+                        <!-- Next button rendered by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Round 2 Scrambled Word Screen -->
+        <section id="round-2-screen" class="hidden bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-teal-100 w-full max-w-3xl text-center space-y-8">
+            <div class="space-y-3">
+                <div class="inline-flex p-3 bg-amber-100 text-amber-600 rounded-full animate-bounce">
+                    <i data-lucide="shuffle" class="w-12 h-12"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-teal-950">VÒNG 2: GIẢI MÃ CHỮ CÁI</h2>
+                <p class="text-slate-600 max-w-lg mx-auto text-sm sm:text-base">
+                    Chúc mừng bạn đã trả lời đúng 9 câu hỏi! Các chữ cái bí mật đã được xáo trộn. Bây giờ hãy xếp chúng lại để hoàn chỉnh từ khóa bí mật.
+                </p>
+            </div>
+
+            <!-- Empty slots to drop into (Divided into NĂNG and LƯỢNG) -->
+            <div class="space-y-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Từ khóa cần ghép</span>
+                <div id="r2-slots" class="flex justify-center gap-2 sm:gap-4 flex-wrap items-center">
+                    <!-- 9 empty boxes filled and divided dynamically by JS -->
+                </div>
+            </div>
+
+            <!-- Scrambled pool to click from -->
+            <div class="space-y-2 bg-slate-50 p-6 rounded-2xl border border-dashed border-slate-200">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Các chữ cái đã giải mã</span>
+                <div id="r2-letters-pool" class="flex justify-center gap-3 sm:gap-4 flex-wrap mt-3">
+                    <!-- Shuffled letters list filled by JS -->
+                </div>
+            </div>
+
+            <!-- Verification Action Bar -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-4 justify-center items-center">
+                <button onclick="resetRound2()" class="w-full sm:w-auto px-6 py-3 border border-slate-300 text-slate-600 font-bold rounded-xl hover:bg-slate-50 transition flex items-center justify-center gap-2">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i> Xóa hết làm lại
+                </button>
+                <button onclick="checkRound2Result()" class="w-full sm:w-auto px-8 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                    <i data-lucide="check-circle" class="w-4 h-4"></i> Kiểm tra kết quả
+                </button>
+            </div>
+        </section>
+
+        <!-- Final Victory Screen -->
+        <section id="victory-screen" class="hidden bg-white rounded-3xl p-8 sm:p-12 shadow-2xl border border-amber-200 w-full max-w-2xl text-center space-y-8 relative overflow-hidden">
+            <!-- Confetti Canvas style elements background -->
+            <div class="absolute inset-0 pointer-events-none opacity-30">
+                <div class="absolute top-10 left-10 w-4 h-4 bg-red-400 rounded-full animate-ping"></div>
+                <div class="absolute top-1/2 right-12 w-6 h-6 bg-blue-400 rounded-full animate-bounce"></div>
+                <div class="absolute bottom-10 left-1/3 w-3 h-3 bg-yellow-400 rounded-full animate-ping"></div>
+            </div>
+
+            <div class="space-y-4 relative z-10">
+                <div class="inline-flex p-5 bg-yellow-100 text-yellow-600 rounded-full animate-[spin_5s_linear_infinite]">
+                    <i data-lucide="trophy" class="w-20 h-20"></i>
+                </div>
+                <h2 class="text-4xl font-extrabold text-teal-900 uppercase tracking-widest animate-pulse">Chiến Thắng Tuyệt Đối!</h2>
+                <p class="text-slate-600 max-w-md mx-auto text-sm sm:text-base">
+                    Bạn quả là một chuyên gia năng lượng xuất sắc! Bạn đã vượt qua tất cả câu hỏi và tìm ra từ khóa ý nghĩa nhất:
+                </p>
+                <div class="inline-block px-8 py-4 bg-gradient-to-r from-amber-500 to-yellow-400 rounded-2xl shadow-lg text-white font-extrabold text-3xl tracking-widest hover:scale-105 transform transition duration-300">
+                    NĂNG LƯỢNG
+                </div>
+            </div>
+
+            <!-- Dynamic Summary list -->
+            <div class="bg-emerald-50 rounded-2xl p-5 border border-emerald-100 text-left text-sm max-w-md mx-auto space-y-2 text-emerald-800">
+                <div class="font-bold flex items-center gap-2 mb-2 text-emerald-900">
+                    <i data-lucide="clipboard-check" class="w-4 h-4"></i> Bài học rút ra:
+                </div>
+                <p class="text-xs leading-relaxed">
+                    Năng lượng (mặt trời, gió, nước chảy) là nguồn tài nguyên vô tận, tiết kiệm và an toàn giúp bảo vệ môi trường, phục vụ tích cực cho đời sống của con người. Hãy luôn có ý thức sử dụng năng lượng tiết kiệm và thông minh nhé!
+                </p>
+            </div>
+
+            <div class="pt-4 flex justify-center gap-4 relative z-10">
+                <button onclick="restartGame()" class="px-8 py-4 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-2xl shadow-lg transition flex items-center gap-2">
+                    <i data-lucide="rotate-ccw" class="w-5 h-5"></i> Chơi lại từ đầu
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Explanation/Correct Feedback Modal -->
+    <div id="modal-feedback" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl border border-teal-100 transform scale-95 transition-all space-y-6">
+            <div class="flex items-center gap-4 border-b border-slate-100 pb-4">
+                <div id="modal-icon-bg" class="p-3 bg-emerald-100 text-emerald-600 rounded-2xl">
+                    <i data-lucide="check" id="modal-icon" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h4 id="modal-title" class="font-bold text-lg text-slate-800">Chính xác rồi!</h4>
+                    <span id="modal-subtitle" class="text-xs text-slate-400 font-medium">Bí mật dần hé lộ</span>
+                </div>
+            </div>
+            
+            <div class="space-y-3">
+                <div class="text-sm text-slate-500">Từ khóa liên quan:</div>
+                <div id="modal-keyword-badge" class="inline-block px-4 py-2 bg-amber-100 text-amber-800 font-bold rounded-xl text-sm">
+                    Nắng to
+                </div>
+                <p id="modal-explanation" class="text-sm text-slate-600 leading-relaxed">
+                    Đây là nội dung giải thích cho câu trả lời vừa rồi.
+                </p>
+            </div>
+
+            <div id="modal-letter-reveal" class="bg-emerald-50 rounded-2xl p-4 border border-emerald-100 flex items-center justify-between">
+                <div class="text-xs font-bold text-emerald-800">Đã mở khóa một ký tự:</div>
+                <div id="modal-letter" class="w-10 h-10 bg-gradient-to-br from-amber-400 to-yellow-500 text-white font-black flex items-center justify-center rounded-xl text-lg shadow-sm">
+                    Ă
+                </div>
+            </div>
+
+            <button id="modal-close-btn" class="w-full py-3.5 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl transition shadow">
+                Tiếp tục cuộc hành trình
+            </button>
+        </div>
+    </div>
+
+    <!-- Sticky Notification Box -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 py-3 text-center border-t border-slate-200 text-xs text-slate-500">
+        <p>© 2026 Mật Mã Bí Mật - Phiên bản nâng cấp nâng cao trải nghiệm</p>
+    </footer>
+
+    <!-- Core Game Controller Logic -->
+    <script>
+        // Full 12 question database mapped by letter categories to assure "NĂNG LƯỢNG" (9 letters internally)
+        const questionDatabase = {
+            N: [
+                {
+                    id: 'q1',
+                    letter: 'N',
+                    qText: "Năng lượng trong thức ăn, than đá, dầu mỏ, khí đốt tự nhiên bắt nguồn từ đâu?",
+                    options: ["Năng lượng gió", "Năng lượng nước chảy", "Năng lượng địa nhiệt", "Năng lượng mặt trời"],
+                    correctIdx: 3,
+                    keyword: "Năng lượng mặt trời",
+                    explanation: "Mọi sự sống và nguồn năng lượng hóa thạch, thực phẩm trên Trái Đất đều bắt nguồn gián tiếp hoặc trực tiếp từ Mặt Trời."
+                },
+                {
+                    id: 'q3',
+                    letter: 'N',
+                    qText: "Việc sử dụng bình nước nóng năng lượng mặt trời mang lại ưu điểm gì?",
+                    options: ["Cần thao tác phức tạp", "Gây ô nhiễm môi trường", "Tốn nhiều tiền điện", "Tiết kiệm chi phí và an toàn"],
+                    correctIdx: 3,
+                    keyword: "Tiết kiệm & An toàn",
+                    explanation: "Bình thái dương năng không dùng điện, giúp gia đình tiết kiệm tối đa chi phí hàng tháng và tránh mọi nguy cơ rò rỉ điện."
+                },
+                {
+                    id: 'q8',
+                    letter: 'N',
+                    qText: "Thiết bị nào biến đổi trực tiếp năng lượng mặt trời thành điện năng?",
+                    options: ["Thuyền buồm", "Tua-bin gió", "Cọn nước", "Pin mặt trời"],
+                    correctIdx: 3,
+                    keyword: "Pin mặt trời",
+                    explanation: "Tấm pin mặt trời (pin quang điện) hấp thụ ánh sáng mặt trời và chuyển hóa trực tiếp thành dòng điện một chiều."
+                }
+            ],
+            Ă: [
+                {
+                    id: 'q2',
+                    letter: 'Ă',
+                    qText: "Để nước trong bình thái dương năng nóng nhất, cần điều kiện thời tiết như thế nào?",
+                    options: ["Trời mưa to", "Trời nhiều mây", "Trời có gió lớn", "Trời nắng to"],
+                    correctIdx: 3,
+                    keyword: "Trời nắng to",
+                    explanation: "Bình thái dương năng hấp thụ nhiệt từ bức xạ mặt trời, do đó thời tiết nắng to, không mây sẽ giúp bình hấp thụ tối đa nhiệt lượng."
+                },
+                {
+                    id: 'q10',
+                    letter: 'Ă',
+                    qText: "Để làm muối biển, người dân cần điều kiện thời tiết như thế nào?",
+                    options: ["Trời mưa nhỏ kéo dài", "Trời nhiều sương mù", "Nhiều mây và giông", "Nắng to và nhiều gió"],
+                    correctIdx: 2, // Map options to match new choices if needed
+                    options: ["Trời giông bão", "Trời âm u ẩm ướt", "Nắng to và nhiều gió", "Trời mát rượi"],
+                    correctIdx: 2,
+                    keyword: "Nắng to",
+                    explanation: "Nắng to và gió giúp nước biển bay hơi nhanh hơn, để lại tinh thể muối biển thơm ngon trên ruộng muối."
+                }
+            ],
+            G: [
+                {
+                    id: 'q4',
+                    letter: 'G',
+                    qText: "Hoạt động nào dưới đây sử dụng năng lượng gió?",
+                    options: ["Sấy chuối", "Rê thóc để loại bỏ hạt lép", "Đưa nước về bản", "Phơi thóc"],
+                    correctIdx: 1,
+                    keyword: "Năng lượng gió",
+                    explanation: "Sử dụng sức gió để rê thóc giúp thổi bay những hạt lép, bụi bẩn khỏi hạt thóc chắc khỏe một cách dễ dàng."
+                },
+                {
+                    id: 'q9',
+                    letter: 'G',
+                    qText: "Năng lượng gió và năng lượng nước chảy có chung lợi ích nào?",
+                    options: ["Cung cấp nguồn nhiệt mạnh", "Làm bay hơi nhanh nước biển", "Giảm bớt sức lao động và tiết kiệm chi phí", "Giúp làm khô nhanh quần áo"],
+                    correctIdx: 2,
+                    keyword: "Tiết kiệm sức lao động",
+                    explanation: "Cả hai đều là nguồn năng lượng tái tạo miễn phí, hỗ trợ cơ giới hóa (quay tuabin, giã gạo, quay cọn nước) giúp giải phóng sức người."
+                }
+            ],
+            L: [
+                {
+                    id: 'q5',
+                    letter: 'L',
+                    qText: "Người dân ở các vùng ven biển thường sử dụng năng lượng mặt trời vào việc gì tiêu biểu nhất?",
+                    options: ["Giã gạo", "Chạy thuyền buồm", "Làm quay cọn nước", "Sản xuất muối biển (Làm muối)"],
+                    correctIdx: 3,
+                    keyword: "Làm muối",
+                    explanation: "Sản xuất muối biển phụ thuộc hoàn toàn vào bức xạ năng lượng mặt trời để làm nước biển bốc hơi."
+                }
+            ],
+            Ư: [
+                {
+                    id: 'q6',
+                    letter: 'Ư',
+                    qText: "Trong các nhà máy sau, nhà máy nào sử dụng năng lượng nước chảy để sản xuất điện năng?",
+                    options: ["Nhiệt điện Phả Lại", "Thuỷ điện Hoà Bình", "Điện gió Bạc Liêu", "Điện mặt trời Ninh Thuận"],
+                    correctIdx: 1,
+                    keyword: "Thủy điện",
+                    explanation: "Nhà máy Thủy điện Hòa Bình sử dụng động năng cực mạnh của dòng nước đổ từ trên cao xuống làm quay tua-bin phát điện."
+                },
+                {
+                    id: 'q11',
+                    letter: 'Ư',
+                    qText: "Kể tên một nhà máy thủy điện có quy mô lớn hàng đầu tại Việt Nam.",
+                    options: ["Thủy điện Hòa Bình", "Nhiệt điện Uông Bí", "Nhiệt điện Phú Mỹ", "Điện gió Tuy Phong"],
+                    correctIdx: 0,
+                    keyword: "Hoà Bình",
+                    explanation: "Thủy điện Hòa Bình được xây dựng trên sông Đà, là một trong những công trình thủy điện lớn và nổi tiếng nhất của Việt Nam."
+                }
+            ],
+            Ợ: [
+                {
+                    id: 'q7',
+                    letter: 'Ợ',
+                    qText: "Nguồn năng lượng tự nhiên nào giúp các bè gỗ trôi tự do từ thượng nguồn về xuôi?",
+                    options: ["Năng lượng nước chảy", "Năng lượng điện năng", "Năng lượng bức xạ mặt trời", "Năng lượng gió"],
+                    correctIdx: 0,
+                    keyword: "Năng lượng nước chảy",
+                    explanation: "Dòng chảy xuôi dòng của sông suối tạo ra lực đẩy tự nhiên cuốn bè gỗ trôi nhẹ nhàng từ cao xuống thấp."
+                },
+                {
+                    id: 'q12',
+                    letter: 'Ợ',
+                    qText: "Nguồn năng lượng nào giúp làm quay cọn nước để đưa dòng nước mát về bản làng vùng cao?",
+                    options: ["Năng lượng gió", "Năng lượng nước chảy", "Năng lượng hóa thạch", "Năng lượng mặt trời"],
+                    correctIdx: 1,
+                    keyword: "Năng lượng nước chảy",
+                    explanation: "Cọn nước (guồng nước) tận dụng động năng dòng nước chảy tràn qua các cánh gạt để quay tròn tự động và múc nước lên cao."
+                }
+            ]
+        };
+
+        // State Store
+        let selectedQuestions = []; // Hold exact 9 chosen questions
+        let currentQuestionIdx = 0;
+        let unlockedStatus = Array(9).fill(false); // Keeps track of unlocked states of 9 letters of keyword "NĂNGLƯỢNG"
+        
+        // Target keyword (9 letter string logic)
+        const targetKeyword = "NĂNGLƯỢNG";
+        const keywordLetters = targetKeyword.split(''); // ['N','Ă','N','G','L','Ư','Ợ','N','G']
+
+        // Synthesizer Audio Setup (No external MP3 links required)
+        let audioCtx = null;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+        function playTone(frequency, type, duration, delay = 0) {
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(frequency, audioCtx.currentTime + delay);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + delay + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + duration);
+            } catch (e) {
+                console.log("Audio constraints blocked.");
+            }
+        }
+        function playCorrectSound() {
+            playTone(523.25, 'sine', 0.15, 0); // C5
+            playTone(659.25, 'sine', 0.2, 0.1); // E5
+        }
+        function playIncorrectSound() {
+            playTone(220, 'sawtooth', 0.3, 0); // A3
+        }
+        function playUnlockSound() {
+            playTone(261.63, 'sine', 0.08, 0); // C4
+            playTone(329.63, 'sine', 0.08, 0.06); // E4
+            playTone(392.00, 'sine', 0.08, 0.12); // G4
+            playTone(523.25, 'sine', 0.25, 0.18); // C5
+        }
+        function playVictorySound() {
+            const arpeggio = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+            arpeggio.forEach((f, idx) => {
+                playTone(f, 'triangle', 0.2, idx * 0.08);
+            });
+        }
+
+        // Initialize / Start Game Function
+        function startGame() {
+            initAudio();
+            generateQuestions();
+            currentQuestionIdx = 0;
+            unlockedStatus = Array(9).fill(false);
+            
+            // Toggle screen views
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('round-2-screen').classList.add('hidden');
+            document.getElementById('victory-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            
+            // Build visual trackers
+            renderKeywordTracker();
+            loadQuestion();
+            updateProgress();
+            
+            showToast("Vòng 1 đã khởi động! Hãy mở khóa 9 mảnh ghép.", "success");
+        }
+
+        // Custom distribution generator to pick exactly 9 questions fitting NĂNGLƯỢNG
+        function generateQuestions() {
+            selectedQuestions = [];
+            
+            // 1. Group N (Needs 3 distinct questions to fill slots 0, 2, and 7)
+            const nPool = [...questionDatabase.N];
+            
+            // 2. Group Ă (Needs 1 question for slot 1)
+            const aPool = [...questionDatabase.Ă];
+            const chosenA = aPool[Math.floor(Math.random() * aPool.length)];
+
+            // 3. Group G (Needs 2 distinct questions to fill slots 3 and 8)
+            const gPool = [...questionDatabase.G];
+
+            // 4. Group L (Needs 1 question for slot 4)
+            const lPool = [...questionDatabase.L];
+            const chosenL = lPool[0]; // Only Q5
+
+            // 5. Group Ư (Needs 1 question for slot 5)
+            const uPool = [...questionDatabase.Ư];
+            const chosenU = uPool[Math.floor(Math.random() * uPool.length)];
+
+            // 6. Group Ợ (Needs 1 question for slot 6)
+            const oPool = [...questionDatabase.Ợ];
+            const chosenO = oPool[Math.floor(Math.random() * oPool.length)];
+
+            // Map each index of "N Ă N G L Ư Ợ N G" to a dynamic chosen question
+            selectedQuestions.push({ targetIdx: 0, ...nPool[0] });
+            selectedQuestions.push({ targetIdx: 1, ...chosenA });
+            selectedQuestions.push({ targetIdx: 2, ...nPool[1] });
+            selectedQuestions.push({ targetIdx: 3, ...gPool[0] });
+            selectedQuestions.push({ targetIdx: 4, ...chosenL });
+            selectedQuestions.push({ targetIdx: 5, ...chosenU });
+            selectedQuestions.push({ targetIdx: 6, ...chosenO });
+            selectedQuestions.push({ targetIdx: 7, ...nPool[2] });
+            selectedQuestions.push({ targetIdx: 8, ...gPool[1] });
+
+            // Shuffle the order of presentation in Vòng 1, while retaining the true "targetIdx"
+            shuffleArray(selectedQuestions);
+        }
+
+        // Utility Shuffle
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        // Render target word layout ("NĂNG LƯỢNG") in Vòng 1 separated into 2 groups
+        function renderKeywordTracker() {
+            const container = document.getElementById('keyword-container');
+            container.innerHTML = '';
+            
+            // Part 1: NĂNG (Indices 0 - 3)
+            const part1 = document.createElement('div');
+            part1.className = "flex gap-1.5 sm:gap-3";
+            for (let i = 0; i < 4; i++) {
+                part1.appendChild(createTrackerCell(i));
+            }
+            container.appendChild(part1);
+
+            // Part 2: LƯỢNG (Indices 4 - 8)
+            const part2 = document.createElement('div');
+            part2.className = "flex gap-1.5 sm:gap-3";
+            for (let i = 4; i < 9; i++) {
+                part2.appendChild(createTrackerCell(i));
+            }
+            container.appendChild(part2);
+
+            lucide.createIcons();
+        }
+
+        function createTrackerCell(idx) {
+            const letter = keywordLetters[idx];
+            const box = document.createElement('div');
+            box.id = `tracker-cell-${idx}`;
+            box.className = "w-8 h-10 sm:w-11 sm:h-14 flex items-center justify-center font-extrabold text-lg sm:text-xl rounded-xl border-2 transition-all duration-300";
+            
+            if (unlockedStatus[idx]) {
+                box.className += " bg-gradient-to-br from-amber-400 to-yellow-500 text-white border-amber-300 shadow-md transform scale-105";
+                box.innerText = letter;
+            } else {
+                box.className += " bg-slate-50 text-slate-300 border-slate-200";
+                box.innerHTML = `<i data-lucide="lock" class="w-4 h-4 text-slate-300"></i>`;
+            }
+            return box;
+        }
+
+        // Loading active question to user interface
+        function loadQuestion() {
+            const quizArea = document.getElementById('quiz-area');
+            const currentQ = selectedQuestions[currentQuestionIdx];
+            
+            let optionsHtml = '';
+            currentQ.options.forEach((opt, idx) => {
+                optionsHtml += `
+                    <button onclick="checkAnswer(${idx})" id="opt-btn-${idx}" class="w-full text-left p-4 rounded-xl border-2 border-slate-100 hover:border-teal-400 hover:bg-teal-50/50 transition-all font-medium flex items-start gap-3 group focus:outline-none focus:ring-2 focus:ring-teal-400">
+                        <span class="flex-shrink-0 w-6 h-6 rounded-full bg-slate-100 group-hover:bg-teal-200 text-slate-600 group-hover:text-teal-800 flex items-center justify-center font-bold text-xs uppercase">${String.fromCharCode(65 + idx)}</span>
+                        <span class="text-slate-700">${opt}</span>
+                    </button>
+                `;
+            });
+
+            quizArea.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 bg-teal-50 text-teal-800 text-xs font-bold rounded-md uppercase">Câu hỏi số ${currentQuestionIdx + 1}</span>
+                        <span class="text-xs text-slate-400 font-semibold">• Mở khóa một vị trí của từ khóa</span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed">${currentQ.qText}</h3>
+                    <div class="grid grid-cols-1 gap-3 mt-4">
+                        ${optionsHtml}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('action-area').innerHTML = '';
+        }
+
+        function checkAnswer(chosenIdx) {
+            const currentQ = selectedQuestions[currentQuestionIdx];
+            const isCorrect = chosenIdx === currentQ.correctIdx;
+
+            currentQ.options.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-btn-${idx}`);
+                btn.disabled = true;
+                if (idx === currentQ.correctIdx) {
+                    btn.classList.remove('border-slate-100');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                    btn.querySelector('span').classList.add('bg-emerald-500', 'text-white');
+                } else if (idx === chosenIdx) {
+                    btn.classList.remove('border-slate-100');
+                    btn.classList.add('border-rose-300', 'bg-rose-50', 'text-rose-900');
+                    btn.querySelector('span').classList.add('bg-rose-500', 'text-white');
+                }
+            });
+
+            if (isCorrect) {
+                playCorrectSound();
+                unlockedStatus[currentQ.targetIdx] = true;
+                renderKeywordTracker();
+                
+                setTimeout(() => {
+                    playUnlockSound();
+                    openFeedbackModal(true, currentQ.keyword, currentQ.explanation, currentQ.letter);
+                }, 700);
+
+                buildNextButton();
+            } else {
+                playIncorrectSound();
+                showToast("Chưa đúng rồi! Hãy thử suy nghĩ lại hoặc thử lại câu khác nhé.", "error");
+                
+                setTimeout(() => {
+                    currentQ.options.forEach((_, idx) => {
+                        const btn = document.getElementById(`opt-btn-${idx}`);
+                        btn.disabled = false;
+                        btn.className = "w-full text-left p-4 rounded-xl border-2 border-slate-100 hover:border-teal-400 hover:bg-teal-50/50 transition-all font-medium flex items-start gap-3 group focus:outline-none";
+                        const badge = btn.querySelector('span');
+                        badge.className = "flex-shrink-0 w-6 h-6 rounded-full bg-slate-100 group-hover:bg-teal-200 text-slate-600 group-hover:text-teal-800 flex items-center justify-center font-bold text-xs uppercase";
+                    });
+                }, 1800);
+            }
+        }
+
+        function buildNextButton() {
+            const actionArea = document.getElementById('action-area');
+            const isLast = currentQuestionIdx === selectedQuestions.length - 1;
+            
+            const btnText = isLast ? "Tiến Tới Vòng Giải Mã Chữ Cái" : "Câu Tiếp Theo";
+            const btnIcon = isLast ? "arrow-right-circle" : "arrow-right";
+
+            actionArea.innerHTML = `
+                <button onclick="goToNextStep()" class="px-6 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold rounded-xl shadow-md transition flex items-center gap-2">
+                    <span>${btnText}</span>
+                    <i data-lucide="${btnIcon}" class="w-4 h-4"></i>
+                </button>
+            `;
+            lucide.createIcons();
+        }
+
+        function goToNextStep() {
+            if (currentQuestionIdx < selectedQuestions.length - 1) {
+                currentQuestionIdx++;
+                loadQuestion();
+                updateProgress();
+            } else {
+                startRound2();
+            }
+        }
+
+        function updateProgress() {
+            const displayCounter = document.getElementById('question-counter');
+            displayCounter.innerText = `Câu ${currentQuestionIdx + 1}/9`;
+
+            const percentage = ((currentQuestionIdx) / selectedQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+        }
+
+        function openFeedbackModal(isCorrect, keyword, explanation, letter) {
+            const modal = document.getElementById('modal-feedback');
+            const title = document.getElementById('modal-title');
+            const explanationBox = document.getElementById('modal-explanation');
+            const badge = document.getElementById('modal-keyword-badge');
+            const letterBox = document.getElementById('modal-letter');
+            
+            title.innerText = "Tuyệt vời! Giải mã đúng";
+            badge.innerText = `Từ khóa: ${keyword}`;
+            explanationBox.innerText = explanation;
+            letterBox.innerText = letter;
+
+            modal.classList.remove('hidden');
+            
+            document.getElementById('modal-close-btn').onclick = () => {
+                modal.classList.add('hidden');
+            };
+        }
+
+        /* VÒNG 2 STATE & LOGIC - "NĂNG" & "LƯỢNG" */
+        let r2Answers = Array(9).fill(null); // Slot values
+        let r2ScrambledPool = []; // Shuffled letters
+
+        function startRound2() {
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('round-2-screen').classList.remove('hidden');
+            
+            r2Answers = Array(9).fill(null);
+            const sourceLetters = [...keywordLetters];
+            
+            r2ScrambledPool = sourceLetters.map((l, idx) => ({
+                id: `pool-letter-${idx}`,
+                letter: l,
+                used: false
+            }));
+
+            shuffleArray(r2ScrambledPool);
+            
+            renderRound2Slots();
+            renderRound2Pool();
+            showToast("Đã bước vào vòng 2! Hãy sắp xếp các chữ cái thành cụm từ 'NĂNG LƯỢNG'.", "success");
+        }
+
+        // Render slots cleanly split visually as "NĂNG" & "LƯỢNG"
+        function renderRound2Slots() {
+            const slotsContainer = document.getElementById('r2-slots');
+            slotsContainer.innerHTML = '';
+
+            // Group 1: NĂNG (Indices 0 - 3)
+            const part1 = document.createElement('div');
+            part1.className = "flex gap-1.5 sm:gap-3";
+            for (let i = 0; i < 4; i++) {
+                part1.appendChild(createSlotCell(i));
+            }
+            slotsContainer.appendChild(part1);
+
+            // Spacer
+            const spacer = document.createElement('div');
+            spacer.className = "w-2 sm:w-4";
+            slotsContainer.appendChild(spacer);
+
+            // Group 2: LƯỢNG (Indices 4 - 8)
+            const part2 = document.createElement('div');
+            part2.className = "flex gap-1.5 sm:gap-3";
+            for (let i = 4; i < 9; i++) {
+                part2.appendChild(createSlotCell(i));
+            }
+            slotsContainer.appendChild(part2);
+        }
+
+        function createSlotCell(idx) {
+            const val = r2Answers[idx];
+            const slot = document.createElement('div');
+            slot.className = "w-10 h-12 sm:w-12 sm:h-16 border-2 rounded-xl flex items-center justify-center font-extrabold text-lg sm:text-2xl shadow-sm transition-all cursor-pointer";
+            
+            if (val !== null) {
+                slot.className += " bg-emerald-500 border-emerald-400 text-white transform scale-105";
+                slot.innerText = val.letter;
+                slot.onclick = () => returnLetterToPool(idx);
+            } else {
+                slot.className += " bg-slate-50 border-dashed border-slate-300 text-slate-300";
+                slot.innerHTML = `<span class="text-slate-300 text-sm">${idx + 1}</span>`;
+            }
+            return slot;
+        }
+
+        function renderRound2Pool() {
+            const poolContainer = document.getElementById('r2-letters-pool');
+            poolContainer.innerHTML = '';
+
+            r2ScrambledPool.forEach((item) => {
+                const key = document.createElement('button');
+                key.className = "w-10 h-12 sm:w-12 sm:h-14 font-extrabold text-lg sm:text-xl rounded-xl border-2 transition-all shadow-sm focus:outline-none flex items-center justify-center";
+                
+                if (item.used) {
+                    key.className += " bg-slate-100 border-slate-200 text-slate-300 cursor-not-allowed opacity-40";
+                    key.disabled = true;
+                    key.innerText = item.letter;
+                } else {
+                    key.className += " bg-gradient-to-br from-amber-400 to-yellow-500 text-white border-amber-300 hover:scale-105 active:scale-95";
+                    key.innerText = item.letter;
+                    key.onclick = () => placeLetter(item);
+                }
+                poolContainer.appendChild(key);
+            });
+        }
+
+        function placeLetter(item) {
+            const firstEmptyIdx = r2Answers.indexOf(null);
+            if (firstEmptyIdx === -1) {
+                showToast("Tất cả các vị trí đã đầy! Hãy bấm kiểm tra hoặc xóa bớt.", "error");
+                return;
+            }
+
+            r2Answers[firstEmptyIdx] = item;
+            item.used = true;
+
+            playTone(440, 'sine', 0.1);
+            renderRound2Slots();
+            renderRound2Pool();
+        }
+
+        function returnLetterToPool(slotIdx) {
+            const item = r2Answers[slotIdx];
+            if (!item) return;
+
+            item.used = false;
+            r2Answers[slotIdx] = null;
+
+            playTone(350, 'sine', 0.1);
+            renderRound2Slots();
+            renderRound2Pool();
+        }
+
+        function resetRound2() {
+            r2Answers = Array(9).fill(null);
+            r2ScrambledPool.forEach(item => item.used = false);
+            
+            playTone(300, 'sawtooth', 0.15);
+            renderRound2Slots();
+            renderRound2Pool();
+            showToast("Đã xóa toàn bộ từ ghép để làm lại.", "info");
+        }
+
+        function checkRound2Result() {
+            if (r2Answers.includes(null)) {
+                showToast("Vui lòng xếp đủ các chữ cái trước khi kiểm tra nhé!", "error");
+                playIncorrectSound();
+                return;
+            }
+
+            const spelledWord = r2Answers.map(item => item.letter).join('');
+            if (spelledWord === "NĂNGLƯỢNG") {
+                triggerVictory();
+            } else {
+                playIncorrectSound();
+                showToast("Chưa chính xác! Cụm từ bạn vừa ghép chưa đúng nghĩa. Hãy kiểm tra lại thứ tự chữ cái nhé.", "error");
+            }
+        }
+
+        function triggerVictory() {
+            playVictorySound();
+            document.getElementById('round-2-screen').classList.add('hidden');
+            document.getElementById('victory-screen').classList.remove('hidden');
+            showToast("Chúc mừng! Bạn đã mở khóa thành công mật mã bí mật!", "success");
+        }
+
+        function restartGame() {
+            startGame();
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let bgClass = "bg-slate-800 text-white";
+            let iconName = "info";
+            
+            if (type === "success") {
+                bgClass = "bg-emerald-600 text-white shadow-emerald-200";
+                iconName = "check-circle";
+            } else if (type === "error") {
+                bgClass = "bg-rose-600 text-white shadow-rose-200";
+                iconName = "alert-triangle";
+            }
+
+            toast.className = `flex items-center gap-3 px-5 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold pointer-events-auto transition-all transform translate-y-2 opacity-0 duration-300 ${bgClass}`;
+            toast.innerHTML = `
+                <i data-lucide="${iconName}" class="w-4 h-4"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        window.onload = function() {
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
